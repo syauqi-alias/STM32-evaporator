@@ -1,3 +1,6 @@
+# Stray folder from an unexpanded %USERPROFILE% environment variable
+/%USERPROFILE/
+
 # For PCBs designed using KiCad: https://www.kicad.org/
 # Format documentation: https://kicad.org/help/file-formats/
 
