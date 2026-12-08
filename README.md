@@ -22,7 +22,7 @@ A custom carrier PCB for an evaporator control system, built around the **STM32 
 |---|-----------|----------|-----------|
 | 1–2 | Watterott SilentStepStick **TMC2100** ×2 | Stepper motor drivers (24 V) | STEP (timer), DIR, EN |
 | – | Sanyo Denki **103H5205-0440** ×2 | 42 mm 1.8° stepper motors | Driven by the TMC2100s |
-| 3 | SMC **ITV1000** | Electro-pneumatic pressure regulator | DAC setpoint, ADC monitor |
+| 3 | SMC **ITV1030-211BS5** | Electro-pneumatic pressure regulator, 0.005–0.5 MPa | DAC setpoint (0–5 V), ADC monitor (1–5 V) |
 | 4 | 2-channel **SSR** | Heater / load switching | GPIO / timer |
 | 5 | Microswitch ×4 | Limit / home switches | GPIO with EXTI |
 | 6 | **20×4 LCD** (I2C) | User display | I2C |
@@ -50,7 +50,7 @@ See [`Evaporator_project_parts_list.csv`](Evaporator_project_parts_list.csv) for
 
 - **Stepper wiring:** The 103H5205-0440 is a 6-wire unipolar motor driven in bipolar mode. Use connector pins 2–3 (coil A) and 5–4 (coil B), and leave the centre taps (pins 1 and 6) unconnected. Limit the driver current to about 0.85 A.
 - **TMC2100 configuration:** CFG0–CFG5 are set in hardware with jumpers or solder pads (GND / open / VIO). VIO = 3.3 V. Each EN pin has a 10 kΩ pull-up so the drivers stay disabled during MCU reset.
-- **ITV1000:** The setpoint input is 0–10 V (or 0–5 V), and the DAC only outputs 0–3.3 V, so an external op-amp gain stage is needed. The monitor output (assumed 1–5 V) is scaled with a 10k/15k divider. *The exact model still needs to be confirmed.*
+- **ITV1030-211BS5:** 24 VDC supply, 0–5 V setpoint input (~6.5 kΩ), 1–5 V pressure monitor output (1 V = 0, 5 V = 0.5 MPa). The DAC only outputs 0–3.3 V, so a non-inverting op-amp stage with a gain of ×1.52 scales it to 0–5 V. The monitor output is scaled to 0.59–2.96 V with a 47k/68k divider, which keeps the load above SMC's 100 kΩ minimum. Wiring: brown = +24 V, white = setpoint, blue = GND, black = monitor.
 - **Limit switches:** These switch to GND with pull-ups and an RC debounce filter. Each switch has its own EXTI line.
 - **Power:** 24 V external supply for the motors and the ITV1000. The Nucleo provides 5 V (LCD, SSR, MAX31856) and 3.3 V (driver logic). All grounds are common.
 
@@ -73,7 +73,8 @@ See [`Evaporator_project_parts_list.csv`](Evaporator_project_parts_list.csv) for
 ## Roadmap
 
 - [x] Component list and MCU pin assignment
-- [ ] Confirm ITV1000, SSR, LCD and MAX31856 module part numbers
+- [x] Confirm ITV part number (ITV1030-211BS5)
+- [ ] Confirm SSR, LCD and MAX31856 module part numbers
 - [ ] Schematic capture
 - [ ] PCB layout
 - [ ] Firmware (STM32CubeIDE / HAL)

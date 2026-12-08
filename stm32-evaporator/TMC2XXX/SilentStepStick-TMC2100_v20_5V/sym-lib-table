@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "SilentStepStick-TMC2100_v20_5V-eagle-import") (type "KiCad") (uri "${KIPRJMOD}/SilentStepStick-TMC2100_v20_5V-eagle-import.kicad_sym") (options "") (descr ""))
+)
