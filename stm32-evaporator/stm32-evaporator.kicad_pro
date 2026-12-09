@@ -740,7 +740,7 @@
         "uuid": "ab287bb7-5acb-426a-aac3-37b01b20d495"
       }
     ],
-    "used_designators": "#GND2-5,#PWR1-10,J1-6,U1",
+    "used_designators": "#GND2-5,#PWR1-18,C1,J1-8,R1-3,U1-2",
     "variants": []
   },
   "sheets": [

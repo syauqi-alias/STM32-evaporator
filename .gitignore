@@ -44,3 +44,6 @@ fp-info-cache
 
 # Local project settings
 *.kicad_prl
+
+# Claude Code project notes (local only)
+CLAUDE.md
